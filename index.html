@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BTC 合约盈亏模拟器（欧易 USDT 永续）</title>
+<style>
+:root{--bg:#f2f4f7;--card:#fff;--ink:#17202b;--mute:#6a7686;--line:#dde2e9;--acc:#2a55e0;--up:#0e8a5f;--dn:#c93a30;--warn:#b86e00;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#10151c;--card:#19212b;--ink:#e8edf3;--mute:#93a0b1;--line:#2b3644;--acc:#6f93ff;--up:#35c98e;--dn:#ff6b5f;--warn:#f0a63a;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,"PingFang SC","Noto Sans SC","Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:980px;margin:0 auto;padding:16px 14px 48px}
+h1{font-size:22px;margin:8px 0 2px}
+h2{font-size:16px;margin:0 0 10px}
+p.sub{margin:0 0 14px;color:var(--mute)}
+section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+label{display:block;font-size:13px;color:var(--mute)}
+input,select{width:100%;margin-top:3px;padding:8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font:inherit}
+input:focus,select:focus{outline:2px solid var(--acc);outline-offset:1px}
+input[type=range]{padding:0;height:30px;accent-color:var(--acc)}
+.lev{grid-column:1/-1}
+.levnum{font-size:26px;font-weight:700;color:var(--acc)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:560px}
+th,td{padding:6px 8px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-weight:600;color:var(--mute);font-size:13px}
+th:first-child,td:first-child{text-align:left}
+td input,td select{margin:0;padding:5px;min-width:76px;text-align:right}
+tr.cur{background:color-mix(in srgb,var(--acc) 10%,transparent)}
+.up{color:var(--up)}.dn{color:var(--dn)}.warn{color:var(--warn)}
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:10px}
+.sum div{padding:10px;border:1px solid var(--line);border-radius:8px}
+.sum b{display:block;font-size:22px}
+.sum span{font-size:13px;color:var(--mute)}
+ol.log{margin:0;padding-left:20px}
+ol.log li{padding:2px 0}
+ul.note{margin:0;padding-left:18px;color:var(--mute);font-size:13px}
+ul.note li{margin:3px 0}
+.tag{display:inline-block;padding:0 6px;border-radius:4px;border:1px solid currentColor;font-size:12px}
+</style>
+</head>
+<body>
+<main>
+<h1>BTC 合约盈亏模拟器</h1>
+<p class="sub">按欧易 USDT 本位永续（逐仓）的规则估算：多笔联动、10 到 100 倍杠杆、手续费与强平线。纯本地运行，不联网。</p>
+
+<section>
+<h2>参数</h2>
+<div class="grid">
+<label>基准价（USDT）<input id="base" type="number" value="47500" step="10"></label>
+<label>每单保证金（USDT）<input id="M" type="number" value="50" step="1" min="1"></label>
+<label>Maker 费率（%）<input id="maker" type="number" value="0.02" step="0.005"></label>
+<label>Taker 费率（%）<input id="taker" type="number" value="0.05" step="0.005"></label>
+<label>维持保证金率（%）<input id="mmr" type="number" value="0.4" step="0.05"></label>
+<label>数量精度（BTC）<input id="step" type="number" value="0.0001" step="0.0001" min="0.00001"></label>
+<div class="lev"><label>杠杆倍数：<span class="levnum" id="levv">50</span>x
+<input id="lev" type="range" min="10" max="100" step="1" value="50"></label></div>
+</div>
+</section>
+
+<section>
+<h2>策略与走势</h2>
+<div class="grid">
+<label>策略<select id="preset">
+<option value="single">单笔多单（止损 0.4%，止盈 0.8%）</option>
+<option value="tier">两档分批多单（47500 / 47250，止损 46900）</option>
+<option value="g3">Gemini 三单联动（多 A、多 B、空 C）</option>
+<option value="g2">Gemini 去掉空单 C（只留多 A、多 B）</option>
+<option value="custom">自定义（直接改下表）</option>
+</select></label>
+<label>价格走势<select id="scen">
+<option value="up">顺势上涨</option>
+<option value="pull">回踩接多后上涨</option>
+<option value="down">向下破位</option>
+<option value="vrev">下跌后 V 型反弹</option>
+<option value="chop">区间震荡</option>
+<option value="wick">暴跌插针后收回</option>
+<option value="custom">自定义价格序列</option>
+</select></label>
+<label>自定义序列（逗号分隔）<input id="cpath" value="47500,47200,47900,48350"></label>
+</div>
+<p class="sub" style="margin:10px 0 6px">订单表：保证金为该笔占用的本金，名义仓位 = 保证金 × 杠杆。价格填 0 表示不设该项。</p>
+<div class="scroll"><table id="orders"></table></div>
+</section>
+
+<section>
+<h2>结果（<span id="rl"></span>）</h2>
+<div class="sum" id="sum"></div>
+<div class="scroll"><table id="detail"></table></div>
+</section>
+
+<section>
+<h2>同一策略、同一走势下不同杠杆对比</h2>
+<div class="scroll"><table id="cmp"></table></div>
+</section>
+
+<section>
+<h2>成交与触发顺序</h2>
+<ol class="log" id="log"></ol>
+</section>
+
+<section>
+<h2>说明与局限</h2>
+<ul class="note">
+<li>价格走势按折线直线运动，序列里没写出的中间波动、插针不会被模拟。想测插针，请在序列里写出最高或最低点。</li>
+<li>挂单价被触及即视为成交（限价按 Maker，止盈按 Maker，止损按 Taker）。爆仓按损失全部保证金计。</li>
+<li>强平价为近似公式：多单 = 入场价 × (1 − 1/杠杆 + 维持保证金率)。欧易实际按仓位档位、浮盈亏、其他持仓计算，请以下单页显示为准。</li>
+<li>止损价在强平价之外时，价格会先触发强平，表格会标出“止损失效”。</li>
+<li>不含资金费率、滑点、保证金模式切换。费率默认为普通等级，请按你的账户等级修改。数量精度默认 0.0001 BTC，请按合约规格调整。</li>
+<li>这是模拟测算，不构成投资建议。</li>
+</ul>
+</section>
+</main>
+
+<script>
+//SIM-START
+const PRESETS={
+ single:[{n:'单笔多',side:'L',entry:47500,f:1,tp:47880,sl:47310}],
+ tier:[
+  {n:'一档 a',side:'L',entry:47500,f:.25,tp:48000,sl:46900},
+  {n:'一档 b',side:'L',entry:47500,f:.25,tp:48500,sl:46900},
+  {n:'二档 a',side:'L',entry:47250,f:.25,tp:48000,sl:46900},
+  {n:'二档 b',side:'L',entry:47250,f:.25,tp:48500,sl:46900}],
+ g3:[
+  {n:'多 A',side:'L',entry:47500,f:1,tp:48300,sl:47050},
+  {n:'多 B',side:'L',entry:47200,f:1,tp:48300,sl:47050},
+  {n:'空 C',side:'S',entry:47150,f:1,tp:46550,sl:47450}],
+ g2:[
+  {n:'多 A',side:'L',entry:47500,f:1,tp:48300,sl:47050},
+  {n:'多 B',side:'L',entry:47200,f:1,tp:48300,sl:47050}]
+};
+const SCEN={
+ up:[47500,47900,48350],
+ pull:[47500,47200,47900,48350],
+ down:[47500,47150,46500],
+ vrev:[47500,47100,47500],
+ chop:[47500,47350,47520,47320,47480],
+ wick:[47500,46300,47600]
+};
+const pnlAt=(o,px)=>(o.side==='L'?px-o.entry:o.entry-px)*o.q;
+
+function sim(rows,path,lev,p){
+ const st=rows.map(r=>{
+  const L=r.side==='L';
+  const q=Math.floor(r.m*lev/r.entry/p.step+1e-9)*p.step;
+  return {...r,q:+q.toFixed(8),st:q>0?'pending':'invalid',filled:false,gross:0,fee:0,upnl:0,why:'',
+   liq:L?r.entry*(1-1/lev+p.mmr):r.entry*(1+1/lev-p.mmr)};
+ });
+ const ev=[];let liqHit=false;
+ const cands=o=>{
+  if(o.st==='pending')return [{k:'fill',px:o.entry}];
+  if(o.st!=='open')return [];
+  const a=[{k:'liq',px:o.liq}];
+  if(o.tp>0)a.push({k:'tp',px:o.tp});
+  if(o.sl>0)a.push({k:'sl',px:o.sl});
+  return a;
+ };
+ const apply=(o,c)=>{
+  const px=c.px;
+  if(c.k==='fill'){o.st='open';o.filled=true;o.fee+=o.q*px*p.maker;ev.push({px,t:`${o.n}（${o.side==='L'?'多':'空'}）限价成交，数量 ${o.q} BTC`,c:''});}
+  else if(c.k==='tp'){o.gross=pnlAt(o,px);o.fee+=o.q*px*p.maker;o.st='closed';o.why='止盈';ev.push({px,t:`${o.n} 止盈，毛盈亏 ${o.gross.toFixed(2)}`,c:'up'});}
+  else if(c.k==='sl'){o.gross=pnlAt(o,px);o.fee+=o.q*px*p.taker;o.st='closed';o.why='止损';ev.push({px,t:`${o.n} 止损，毛盈亏 ${o.gross.toFixed(2)}`,c:'dn'});}
+  else{o.gross=-o.m;o.st='closed';o.why='爆仓';liqHit=true;ev.push({px,t:`${o.n} 触发强平，亏光保证金 ${o.m.toFixed(2)}`,c:'dn'});}
+ };
+ for(let i=1;i<path.length;i++){
+  const b=path[i];let cur=path[i-1];
+  for(let g=0;g<200;g++){
+   let best=null;
+   for(const o of st)for(const c of cands(o)){
+    const d=c.px-cur,s=b-cur;
+    if(d*s<0||Math.abs(d)>Math.abs(s))continue;
+    if(!best||Math.abs(d)<best.dist)best={o,c,dist:Math.abs(d)};
+   }
+   if(!best)break;
+   apply(best.o,best.c);cur=best.c.px;
+  }
+ }
+ const last=path[path.length-1];
+ let net=0,margin=0;
+ for(const o of st){
+  if(o.st==='open'){o.upnl=pnlAt(o,last);o.why='持仓中（按末价）';}
+  else if(o.st==='pending')o.why='未成交';
+  else if(o.st==='invalid')o.why='不足最小数量';
+  o.net=o.gross+o.upnl-o.fee;
+  if(o.filled){net+=o.net;margin+=o.m;}
+ }
+ return {st,ev,net,margin,liqHit,last};
+}
+//SIM-END
+
+const $=id=>document.getElementById(id);
+let rows=[];
+const P=()=>({base:+$('base').value||47500,M:+$('M').value||50,lev:+$('lev').value,
+ maker:(+$('maker').value||0)/100,taker:(+$('taker').value||0)/100,mmr:(+$('mmr').value||0)/100,
+ step:+$('step').value>0?+$('step').value:0.0001});
+const f2=(n,d=2)=>(n>0?'+':'')+n.toFixed(d);
+const cls=n=>n>0.005?'up':n<-0.005?'dn':'';
+
+function applyPreset(){
+ const k=$('preset').value,p=P();
+ if(k==='custom')return;
+ const sh=p.base-47500;
+ rows=PRESETS[k].map(r=>({n:r.n,side:r.side,entry:r.entry+sh,m:+(r.f*p.M).toFixed(4),tp:r.tp?r.tp+sh:0,sl:r.sl?r.sl+sh:0}));
+}
+function getPath(){
+ const p=P(),k=$('scen').value;
+ if(k==='custom')return $('cpath').value.split(/[,，\s]+/).map(Number).filter(Number.isFinite);
+ return SCEN[k].map(x=>x+p.base-47500);
+}
+function renderOrders(){
+ const lev=P().lev;
+ let h='<tr><th>订单</th><th>方向</th><th>入场价</th><th>保证金</th><th>止盈</th><th>止损</th><th>强平价(近似)</th></tr>';
+ const p=P();
+ rows.forEach((r,i)=>{
+  const L=r.side==='L';
+  const liq=L?r.entry*(1-1/lev+p.mmr):r.entry*(1+1/lev-p.mmr);
+  h+=`<tr><td>${r.n}</td>
+  <td><select data-i="${i}" data-k="side"><option value="L"${L?' selected':''}>多</option><option value="S"${L?'':' selected'}>空</option></select></td>
+  <td><input type="number" data-i="${i}" data-k="entry" value="${r.entry}"></td>
+  <td><input type="number" data-i="${i}" data-k="m" value="${r.m}"></td>
+  <td><input type="number" data-i="${i}" data-k="tp" value="${r.tp}"></td>
+  <td><input type="number" data-i="${i}" data-k="sl" value="${r.sl}"></td>
+  <td>${liq.toFixed(0)}</td></tr>`;
+ });
+ $('orders').innerHTML=h;
+}
+function renderResult(){
+ const p=P(),path=getPath();
+ $('levv').textContent=p.lev;
+ if(path.length<2||!rows.length){$('sum').innerHTML='<div><span>请填写至少两个价格点和一笔订单</span></div>';return;}
+ $('rl').textContent=`${p.lev}x，路径 ${path.join(' → ')}`;
+ const r=sim(rows,path,p.lev,p);
+ const roi=r.margin?r.net/r.margin*100:0;
+ $('sum').innerHTML=
+  `<div><span>净盈亏（已扣手续费）</span><b class="${cls(r.net)}">${f2(r.net)} U</b></div>
+   <div><span>已成交占用保证金</span><b>${r.margin.toFixed(2)} U</b></div>
+   <div><span>相对占用保证金收益率</span><b class="${cls(roi)}">${f2(roi,1)}%</b></div>
+   <div><span>是否触发强平</span><b class="${r.liqHit?'dn':'up'}">${r.liqHit?'是':'否'}</b></div>`;
+ let h='<tr><th>订单</th><th>数量(BTC)</th><th>名义(U)</th><th>状态</th><th>毛盈亏</th><th>手续费</th><th>净盈亏</th><th>提示</th></tr>';
+ for(const o of r.st){
+  const g=o.gross+o.upnl;
+  const bad=o.sl>0&&((o.side==='L'&&o.sl<o.liq)||(o.side==='S'&&o.sl>o.liq));
+  h+=`<tr><td>${o.n}</td><td>${o.q}</td><td>${(o.q*o.entry).toFixed(0)}</td><td>${o.why||'-'}</td>
+  <td class="${cls(g)}">${o.filled?f2(g):'-'}</td><td>${o.filled?(-o.fee).toFixed(2):'-'}</td>
+  <td class="${cls(o.net)}">${o.filled?f2(o.net):'-'}</td>
+  <td>${bad?'<span class="tag warn">止损失效：先强平</span>':''}</td></tr>`;
+ }
+ $('detail').innerHTML=h;
+ $('log').innerHTML=r.ev.length?r.ev.map(e=>`<li>价格 ${e.px.toFixed(0)}：<span class="${e.c}">${e.t}</span></li>`).join(''):'<li>没有任何订单被触发。</li>';
+ let c='<tr><th>杠杆</th><th>总名义(U)</th><th>占用保证金</th><th>净盈亏</th><th>收益率</th><th>强平</th></tr>';
+ for(const lv of [10,20,30,40,50,60,75,100]){
+  const x=sim(rows,path,lv,p);
+  const nt=x.st.filter(o=>o.filled).reduce((a,o)=>a+o.q*o.entry,0);
+  const rr=x.margin?x.net/x.margin*100:0;
+  c+=`<tr class="${lv===p.lev?'cur':''}"><td>${lv}x</td><td>${nt.toFixed(0)}</td><td>${x.margin.toFixed(1)}</td>
+  <td class="${cls(x.net)}">${f2(x.net)}</td><td class="${cls(rr)}">${f2(rr,1)}%</td>
+  <td class="${x.liqHit?'dn':''}">${x.liqHit?'爆仓':'-'}</td></tr>`;
+ }
+ $('cmp').innerHTML=c;
+}
+function full(){renderOrders();renderResult();}
+
+$('orders').addEventListener('change',e=>{
+ const t=e.target,i=t.dataset.i;if(i===undefined)return;
+ rows[i][t.dataset.k]=t.dataset.k==='side'?t.value:(+t.value||0);
+ $('preset').value='custom';full();
+});
+['preset','base','M'].forEach(id=>$(id).addEventListener('change',()=>{applyPreset();full();}));
+['lev','maker','taker','mmr','step','scen','cpath'].forEach(id=>$(id).addEventListener('input',full));
+applyPreset();full();
+</script>
+</body>
+</html>
