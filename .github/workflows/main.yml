@@ -1,1 +1,460 @@
 
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html dir="auto">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta http-equiv="Content-Style-Type" content="text/css">
+<title></title>
+<meta name="Generator" content="Cocoa HTML Writer">
+<style type="text/css">
+p.p1 {margin: 0.0px 0.0px 0.0px 0.0px}
+p.p2 {margin: 10.0px 0.0px 0.0px 0.0px; font: 14.0px '.AppleSystemUIFont'; color: #000000; min-height: 16.5px}
+p.p3 {margin: 10.0px 0.0px 0.0px 0.0px; font: 14.0px '.AppleSystemUIFont'; color: #000000}
+span.s1 {font-family: 'Helvetica'; font-weight: normal; font-style: normal; font-size: 12.00px}
+span.s2 {font-family: 'UICTFontTextStyleShortBody'; font-weight: normal; font-style: normal; font-size: 14.00px}
+    @media print {
+        * {
+            -webkit-print-color-adjust: exact !important;
+        }
+    }
+
+    html * {
+        font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    div.pagebreak { page-break-before: always; }
+
+    div.pageHeader {
+        font-weight: bold;
+        font-size: 12pt;
+        margin-bottom: 10pt;
+    }
+
+    div.title {
+        font-weight: bold;
+        font-size: 12pt;
+        margin: 0pt 6pt;
+    }
+
+    div.reflectionPrompt {
+        margin: auto;
+        margin-bottom: 10px;
+        padding: 12px;
+        border-radius: 4pt;
+        color: white;
+        font-weight: 600;
+        font-size: 10pt;
+    }
+
+    div.photoBanner {
+        font-weight: 600;
+        font-size: 10pt;
+        text-align: left;
+        margin: auto;
+        margin-bottom: 20px;
+        background-color: #5856d626;
+        padding: 10px;
+        border-radius: 4pt;
+    }
+
+    div.photoBanner img {
+        height: 25px;
+        vertical-align: middle;
+        padding-right: 5px;
+    }
+
+    div.container {
+        min-height: 100vh;
+        width: 80%;
+        margin: auto;
+    }
+
+    div.assetGrid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 4pt;
+        margin-bottom: 25pt;
+    }
+
+    div.gridItem {
+        width: 100%;
+        height: 100%;
+        aspect-ratio: 1 / 1;
+        position: relative;
+        border-radius: 4pt;
+    }
+    
+    img.asset_image {
+        object-fit: cover;
+        width: 100%;
+        height: 100%;
+        border-radius: 4pt;
+    }
+
+    .gridItem.fallback_asset {
+        background-color:#7676801F;
+    }
+    
+    .gridItem.fallback_asset .asset_image {
+        object-fit: contain;
+        margin-top: 30%;
+        height: 40%;
+    }
+
+    video.asset_video {
+        object-fit: cover;
+        width: 100%;
+        height: 100%;
+        border-radius: 4pt;
+    }
+
+    .gridItemOverlayText {
+        color: #3C3C4299;
+    }
+
+    div.gridItemOverlayHeader {
+        position: absolute;
+        top: 4pt;
+        right: 4pt;
+        left: 4pt;
+        text-align: center;
+        border-radius: 3pt;
+        margin: auto;
+        font-weight: 600;
+        font-size: 8pt;
+    }
+
+    div.gridItemOverlayFooter {
+        position: absolute;
+        left: 4pt;
+        bottom: 4pt;
+        right: 4pt;
+        text-align: center;
+        border-radius: 3pt;
+        margin: auto;
+        font-weight: normal;
+        font-size: 8pt;
+    }
+
+    div.bodyText {
+        font-weight: normal;
+        font-size: 10pt;
+        margin: 0pt 6pt;
+    }
+
+    blockquote {
+        border-left: 3px solid #ccc;
+        padding: 0.2em 5px;
+    }
+
+    div.workoutWindowOverlay {
+        top: 0;
+        left: 0;
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        background: -webkit-radial-gradient(transparent 60%, rgba(0, 0, 0, 0.8) 60%);
+    }
+
+    svg {
+        top: 0;
+        left: 0;
+        position: absolute;
+        border-radius: 3pt;
+    }
+
+    img.asset_workoutIcon {
+        background: black;
+    }
+
+    div.anchoredAttachment {
+        border-radius: 4pt;
+    }
+
+    div.anchoredAttachment.leading {
+        margin-right: 10pt;
+        float: left;
+    }
+
+    div.anchoredAttachment.trailing {
+        float: right;
+        margin-left: 10pt;
+        margin-right: 0;
+    }
+
+    div.anchoredAttachment .asset_drawing img {
+        border: 1pt solid #3C3C4399;
+        object-fit: contain;
+    }
+
+    div.fullScreenDrawing .asset_drawing img {
+        margin: auto
+        width: 80%;
+        object-fit: contain;
+    }
+
+    div.activityType {
+        position: absolute;
+        top: 0px;
+        right: 0px;
+        left: 0px;
+        color: white;
+        text-align: center;
+        padding: 6pt;
+        margin: auto;
+        font-weight: 600;
+        font-size: 8pt;
+    }
+
+    div.activityMetrics {
+        position: absolute;
+        left: 0px;
+        bottom: 0px;
+        right: 0px;
+        color: white;
+        text-align: center;
+        padding: 6pt;
+        margin: auto;
+        font-weight: 600;
+        font-size: 8pt;
+    }
+
+    span.activityMetricsDistance {
+        color: #6CB4EE;
+    }
+
+    span.activityMetricsCalories {
+        color: #E32636;
+    }
+
+    span.activityMetricsDuration {
+        color: #FFD700;
+    }
+
+    div.durationText {
+        position: absolute;
+        bottom: 4pt;
+        right: 6pt;
+        color: white;
+        font-weight: 600;
+        font-size: 8pt;
+        text-shadow: black 0px 0px 10px;
+    }
+
+    .audioAssetHeader {
+        margin: 4pt;
+        position: absolute;
+        height 22px;
+    }
+    
+    .audioDuration {
+        display: inline-block;
+        height: auto;
+        margin-left: 5pt;
+        font-weight: 600;
+        font-size: 8pt;
+        top: 4pt;
+    }
+    
+    .audioQuoteBubble {
+        width: 20px;
+        height: auto;
+        display: inline-block;
+        margin-left: 5pt;
+        top: 8pt;
+        position: absolute;
+    }
+    
+    .audioPlayButton {
+        top: 4pt;
+        height: 22pt;
+        position: relative;
+        display: inline-block;
+    }
+
+    .assetType_audio {
+        background: #899CF751;
+    }
+
+    .assetType_audio .asset_image {
+        object-fit: contain;
+        margin-top: 25%;
+        height: 70%;
+    }
+
+    .mediaTypeIcon {
+        height: 14px;
+        position: absolute;
+        background: #8E8E93;
+        border-radius: 2pt;
+        bottom: 4pt;
+        left: 4pt;
+        padding: 2pt;
+    }
+
+    .mediaPlayIcon {
+        height: 22pt;
+        position: absolute;
+        top: 4pt;
+    }
+
+    .assetType_multiPinMap .gridItemOverlayFooter {
+        background:#E5E5EA; padding:4pt;
+    }
+            
+    .assetType_stateOfMind .asset_image {
+        object-fit: contain;
+        margin-top: 25%;
+        height: 50%;
+    }
+
+    .assetType_workoutIcon.multiple_workouts .asset_image {
+        object-fit: contain;
+        margin-top: 15%;
+        height: 70%;
+    }
+
+    .assetType_workoutIcon {
+        background-color: black;
+    }
+
+    .assetType_thirdPartyMedia .asset_image {
+        height: 12pt;
+        width: 12pt;
+        bottom: 4pt;
+        left: 4pt;
+        position: absolute;
+        border-radius: 2pt;
+    }
+
+    .thirdPartyAssetOverlay {
+        margin: 8pt 8px 22pt 12pt;
+        font-size: 8pt;
+        font-weight: normal;
+        color: white;
+    }
+
+    .thirdPartyAssetOverlay .mediaTitle {
+        font-weight: 600;
+    }
+
+    .thirdPartyAssetOverlay .mediaCategory {
+        margin-top: 4pt;
+        color: #FFFFFF99;
+    }
+
+
+    .assetType_motionActivity .asset_image {
+        object-fit: contain;
+        margin-top: 25%;
+        height: 50%;
+    }
+
+    .assetType_contact {
+        background-color: #E5E5EA;
+    }
+
+    .assetType_contact .asset_image {
+        object-fit: contain;
+        margin-top: 10%;
+        height: 60%;
+    }
+
+    .assetType_contact .gridItemOverlayText {
+        color:#00000099;
+        font-weight: 600;
+    }
+
+    .assetType_motionActivity .activityType {
+        color:#00000099;
+    }
+
+    .assetType_motionActivity .activityMetrics {
+        color:#3C3C4366;
+    }
+
+    .assetType_motionActivity {
+        background-color:#FCE6E7;
+    }
+
+    audio {
+        position​absolute;
+        right​4pt;
+        left​4pt;
+        bottom​4pt;
+        margin​auto;
+    }
+</style>
+</head>
+<body>
+<p class="p2"​><span class="s2"​><div class='pageContainer'>    <div class="pageHeader">2026年12月12日 星期六</div>    <div class="assetGrid"></div><div class='title'></div><div class='bodyText'></span></p>
+<p class="p2"​><span class="s2"​></span><br></p>
+<p class="p3"><span class="s2">name​Build BTCPredictor IPA</span></p>
+<p class="p2"​><span class="s2"​></span><br></p>
+<p class="p2"​><span class="s2"​>on:</span></p>
+<p class="p2"​><span class="s2"​><span class="s2"><span class="Apple-转换空间">  </span>push:</span></p>
+<p class="p3"><span class="s2"><span class="Apple-converted-space">    </span>branches​​主要的​</span></p>
+<p class="p2"​><span class="s2"​><span class=​><span class="s2""Apple-转换空间">  </span>workflow_dispatch:</span></p>
+<p class=​​​><span class=​​></span><br></p>
+<p class="p2"​​​><span class=​​>jobs:</span></p>
+<p class=​​​​><span class=​​><span class=​><span class=​"Apple-转换空间">  </span>build:</span></p>
+<p class="p2"​​​><span class=​​><span class=​><span class=​"Apple-转换空间">    </span>runs-on​macos-26-intel</span></p>
+<p class="p2"​​​​​><span class=​​><span class=​><span class=​"Apple-转换空间">    </span>steps:</span></p>
+<p class="p2"​​​​​><span class=​​><span class=\"Apple-转换空间"> </span>- 用途:​actions/checkout@v4</span></p>
+<p class="p2"​​​​​​​><span class=​​></span><br></p>
+<p class="p2"​​​​​​><span class=​​><span class=\"Apple-转换空间"> </span>- 名称:​Find and unzip root zip</span></p>
+<p class="p2"​​​​​​​><span class=​​><span class=\"Apple-转换空间"> </span>运行:|​​</span></p>
+<p class="p2"​​​​​​​​​><span class=​​><span class=​><span class=​"Apple-转换空间"> echo "=== 最后 30 行 ===""=== root files ==="</span></p>
+<p class="p2"​​​​​​​​​​><span class=​​><span class=​><span class=​"Apple-转换空间">          </span>ls -la</span></p>
+<p class="p2"​​​​​​​​​​​><span class=​​><span class=​><span class=​"Apple-转换空间">          </span>ZIP=$(ls *.zip 2&gt;/dev/null | head -n 1)</span></p>
+<p class="p2"​​​​​​​​​​​​><span class=​​><span class=​><span class=​"Apple-转换空间"> 如果 ​​ -z "$ZIP" ​; 然后</p>
+<p class="p2"​​​​​​​​​​​​><span class=​​><span class=​><span class=​"Apple-转换空间">            </span>echo "ERROR​root has no zip file. Put btc-ios-project.zip in repo root.​
+<p class="p2"​​​​​​​​​​​​​​><span class=​​><span class=​><span class=​"Apple-转换空间">            </span>exit 1</span></p>
+<p class="p2"​​​​​​​​​​​​​​​><span class=​​><span class=​><span class=​"Apple-转换空间"> 是</p>
+<p class="p2"​​​​​​​​​​​​​​​><span class=​​><span class=​><span class=​"Apple-转换空间"> echo "=== 最后 30 行 ===""=== using zip​$ZIP ===​
+<p class="p2"​​​​​​​​​​​​​​​​​><span class=​​><span class=​><span class=​"Apple-转换空间">          </span>unzip -o "$ZIP" -x '.github/*'</span></p>
+<p class="p2"​​​​​​​​​​​​​​​​​​><span class=​​><span class=​><span class=​"Apple-转换空间"> echo "=== 最后 30 行 ===""=== after unzip ==="</span></p>
+<p class="p2"​​​​​​​​​​​​​​​​​​​><span class=​​><span class=​><span class=​"Apple-转换空间">          </span>ls -la</span></p>
+<p class="p2"​​​​​​​​​​​​​​​​​​​​><span class=​​><span class=​><span class=​"Apple-转换空间"> 如果 ​​！ -f project.yml ​​; 然后</p>
+<p class="p3"​><span class="s2"​​><span class="Apple-转换空间"> </span>SUB=$（find. -maxdepth 3 -name project.yml -not -path ​​ -print -quit | xargs dirname)</p>
+<p class="p2"​​><span class=​​​><span class="Apple-转换空间"> 如果 ​​​ -n  -n  -n "$SUB"]​​ ​ && ​ ​ -n  -n  -n "$SUB"]​​ != ​​​​ ​; 然后</p>
+<p class="p2"​​​​><span class=​​><span class=\"Apple-转换空间"> </span>echo "=== project.yml 在子文件夹中:​$SUB，向上移动 ==="</span></p>​
+<p class="p2"​​​​​​><span class=​​​><span class="Apple-转换空间"> cp -R  -n  -n  -n  -n  -n  -n "$SUB"]​​​​​​/. .</span></p>
+<p class="p2"​​​​​​​​><span class=​​​><span class="Apple-转换空间"> ls -la</p>
+<p class="p2"​​​​​​​​​><span class=​​​><span class="Apple-转换空间"> 是</p>
+<p class="p2"​​​​​​​​​><span class=​​​​><span class="Apple-转换空间"> 是</p>
+<p class="p2"​​​​​​​​​​​><span class=​​​><span class="Apple-转换空间"> </span>test -f project.yml</span></p>
+<p class="p2"​​​​​​​​​​​​><span class=​​​><span class="Apple-转换空间"/spantest-f应用/BTCApp.swift/span/p
+<p class="p2"​​​​​​​​​​​​​><span class=​​​><span class="Apple-转换空间"/spantest-f应用/index.html/span/p
+<p class="p2"​​​​​​​​​​​​​​><span class=​​></span><br></p>
+<p class="p2"​​​​​​​​​​​​​><span class=​​><span class=\"Apple-转换空间"> </span>- 名称:​安装XcodeGen并生成项目</span></p>
+<p class="p2"​​​​​​​​​​​​​​><span class=​​><span class=\"Apple-转换空间"> </span>运行:|​​</span></p>
+<p class="p2"​​​​​​​​​​​​​​​​><span class=​​​><span class="Apple-转换空间"/spanbrew安装xcodegen/span/p
+<p class="p2"​​​​​​​​​​​​​​​​​><span class=​​​><span class="Apple-转换空间"/spanxcodegen生成/span/p
+<p class="p2"​​​​​​​​​​​​​​​​​​><span class=​​​><span class="Apple-转换空间"> ls BTCPredictor.xcodeproj</p>
+<p class="p2"​​​​​​​​​​​​​​​​​​​><span class=​​></span><br></p>
+<p class="p2"​​​​​​​​​​​​​​​​​​><span class=​​><span class=\"Apple-转换空间"> </span>- 名称:​构建未签名的IPA</span></p>
+<p class="p2"​​​​​​​​​​​​​​​​​​​><span class=​​><span class=\"Apple-转换空间"> </span>运行:|​​</span></p>
+<p class="p2"​​​​​​​​​​​​​​​​​​​​​><span class=​​​><span class="Apple-转换空间"/spanset-o pipefail/span/p
+<p class="p2"​​​​​​​​​​​​​​​​​​​​​​><span class=​​​><span class="Apple-转换空间"> </span>xcodebuild -project BTCPredictor.xcodeproj -scheme BTCPredictor -配置发布 -sdk iPhoneos -派生数据路径构建 允许代码签名=无代码签名要求=无代码签署身份​"​ 构建 2>&1 | tee 构建.log</p>
+<p class="p2"​​​​​​​​​​​​​​​​​​​​​​​><span class=​​​><span class="Apple-转换空间"/spanmkdir-p Payload/span/p
+<p class="p2"​​​​​​​​​​​​​​​​​​​​​​​​><span class=​​​><span class="Apple-转换空间"> </span>cp -R build/Build/Products/Release-iphoneos/BTCPredictor.app Payload/</span></p>
+<p class="p2"​​​​​​​​​​​​​​​​​​​​​​​​​><span class=​​​><span class="Apple-转换空间"/spanzip-qr BTCP编辑器.ipa有效载荷/span/p
+<p class="p2"​​​​​​​​​​​​​​​​​​​​​​​​​​><span class=​​​><span class="Apple-转换空间"> ls -lh BTCPredictor.ipa</p>
+<p class="p2"​​​​​​​​​​​​​​​​​​​​​​​​​​​><span class=​​></span><br></p>
+<p class="p2"​​​​​​​​​​​​​​​​​​​​​​​​​​><span class=​​><span class=\"Apple-转换空间"> </span>- 名称:​在失败时显示构建错误</span></p>
+<p class="p2"​​​​​​​​​​​​​​​​​​​​​​​​​​​><span class=​​><span class=\"Apple-转换空间"> </span>如果:​失败（）</span></p>
+<p class="p2"​​​​​​​​​​​​​​​​​​​​​​​​​​​​><span class=​​><span class=\"Apple-转换空间"> </span>运行:|​​</span></p>
+<p class="p2"​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​><span class=​​>“苹果转换的空间”> </span>echo "=== 错误行 ==="​</span></p>
+<p class="p2"​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​><span class=​​​><span class="Apple-转换空间"> </span>grep -E "错误:"​build.log | head -30 || true</span></p>
+<p class="p2"​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​><span class=​​​><span class="Apple-转换空间"> echo "=== 最后 30 行 ==="​</span></p>
+<p class="p2"​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​><span class=​​​><span class="Apple-转换空间"> </span>尾部 -30 生成日志 || true</span></p>
+<p class="p2"​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​><span class=​​></span><br></p>
+<p class="p2"​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​><span class=​​><span class=\"Apple-转换空间"> </span>- 用途:​动作/上传-artifact@v4</span></p>
+<p class="p2"​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​><span class=​​​><span class="Apple-转换空间"> </span>带有:</span></p>
+<p class="p2"​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​><span class=​​><span class=\"Apple-转换空间"> </span>名称:​BTCPredictor-ipa</span></p>
+<p class="p2"​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​><span class=​​><span class=\"Apple-转换空间"> </span>路径:​BTCPredictor.ipa</span></p>
+<p class="p2"​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​><span class=​​><span class=\"Apple-转换空间"> </span>保留天数:​7</span></p>
+<p class="p2"​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​><span class=​​></div></div></p>
+</body>
+</html>
